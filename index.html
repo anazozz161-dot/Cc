@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>M A K | App Store</title>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg-main: #000000; --card-bg: rgba(28, 28, 30, 0.65); --text-light: #ffffff; --text-gray: #8e8e93; --apple-blue: #0A84FF; --btn-gray: rgba(255,255,255,0.12); --border-color: rgba(255,255,255,0.08); --modal-bg: #151516; --sidebar-bg: rgba(20,20,25,0.95); --input-bg: rgba(255,255,255,0.05); --overlay-bg: rgba(0,0,0,0.6); --cube-bg: rgba(28, 28, 30, 0.4); --safe-area-bottom: 85px; }
+        body.light-mode { --bg-main: #f2f2f7; --card-bg: #ffffff; --text-light: #000000; --text-gray: #6e6e73; --btn-gray: rgba(0,0,0,0.08); --border-color: rgba(0,0,0,0.1); --modal-bg: #ffffff; --sidebar-bg: rgba(255,255,255,0.95); --input-bg: rgba(0,0,0,0.05); --overlay-bg: rgba(255,255,255,0.7); --cube-bg: rgba(255, 255, 255, 0.8); }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Tajawal', sans-serif; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-main); color: var(--text-light); padding-top: 15px; padding-bottom: calc(var(--safe-area-bottom) + 20px); background-attachment: fixed; background-size: cover; background-position: center; transition: background 0.3s, color 0.3s; }
+        
+        .page-header { padding: 15px 5% 15px; display: flex; justify-content: space-between; align-items: center; }
+        .page-title { font-size: 28px; font-weight: 900; letter-spacing: -1px; display:flex; align-items:center; }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .menu-icon { width: 40px; height: 40px; background: rgba(10,132,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid var(--border-color); backdrop-filter: blur(10px); }
+        .menu-icon svg { width: 20px; height: 20px; fill: var(--text-light); }
+        
+        .bot-link-box { background: rgba(10, 132, 255, 0.1); border: 1px dashed var(--apple-blue); border-radius: 18px; padding: 15px; text-align: center; margin-bottom: 20px; }
+        .bot-link-box a { color: var(--apple-blue); font-weight: 900; text-decoration: none; font-size: 18px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .bot-link-box p { color: var(--text-gray); font-size: 12px; margin-top: 8px; line-height: 1.5; }
+
+        .ad-space { width: 100%; background: var(--input-bg); border: 1px solid var(--border-color); border-radius: 18px; padding: 10px; text-align: center; grid-column: 1 / -1; margin: 10px 0; display:flex; justify-content:center; align-items:center; min-height: 90px; box-shadow: inset 0 0 10px rgba(0,0,0,0.5); overflow:hidden;}
+
+        .dev-app-card { background: var(--cube-bg); border-radius: 20px; padding: 15px; border: 1px solid var(--border-color); margin-bottom: 15px; }
+        .dev-app-header { display: flex; align-items: center; margin-bottom: 12px; }
+        .dev-app-icon { width: 55px; height: 55px; border-radius: 15px; object-fit: cover; margin-right: 15px; margin-left: 10px; }
+        .dev-app-title { font-size: 16px; font-weight: 900; color: var(--text-light); margin-bottom: 3px; }
+        .dev-app-status { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 10px; display: inline-block; }
+        .status-Published { background: rgba(52, 199, 89, 0.2); color: #34c759; }
+        .status-Pending { background: rgba(255, 159, 10, 0.2); color: #ff9f0a; }
+        .status-Rejected { background: rgba(255, 69, 58, 0.2); color: #ff453a; }
+        
+        .dev-app-stats-row { display: flex; justify-content: space-between; background: var(--input-bg); padding: 12px; border-radius: 15px; margin-bottom: 12px; }
+        .stat-item { text-align: center; flex: 1; border-left: 1px solid var(--border-color); }
+        .stat-item:last-child { border-left: none; }
+        .stat-value { font-size: 18px; font-weight: 900; color: var(--text-light); }
+        .stat-label { font-size: 10px; color: var(--text-gray); margin-top: 3px; }
+        .health-bar-container { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-bottom: 15px; }
+        .health-bar-fill { height: 100%; border-radius: 3px; }
+        .dev-actions-row { display: flex; gap: 10px; }
+
+        .chat-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 3000; display: none; justify-content: center; align-items: flex-end; backdrop-filter: blur(5px); }
+        .chat-modal { background: var(--modal-bg); width: 100%; max-width: 600px; height: 85vh; border-radius: 30px 30px 0 0; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 -5px 25px rgba(0,0,0,0.5); }
+        .chat-header { padding: 20px; background: var(--cube-bg); border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; }
+        .chat-header h3 { margin: 0; font-size: 20px; font-weight: 900; color: var(--apple-blue); }
+        .chat-close { background: var(--btn-gray); border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+        .chat-close svg { width: 16px; height: 16px; fill: var(--text-light); }
+        .chat-messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px; }
+        .chat-msg { display: flex; flex-direction: column; max-width: 80%; }
+        .msg-sender { font-size: 11px; color: var(--text-gray); margin-bottom: 4px; font-weight: bold; }
+        .msg-bubble { padding: 12px 16px; border-radius: 20px; font-size: 15px; line-height: 1.5; color: white; word-wrap: break-word; }
+        .msg-time { font-size: 10px; color: rgba(255,255,255,0.6); margin-top: 5px; text-align: right; }
+        .msg-mine { align-self: flex-start; }
+        .msg-mine .msg-bubble { background: linear-gradient(135deg, #0A84FF, #0055b3); border-radius: 20px 20px 0 20px; }
+        .msg-other { align-self: flex-end; }
+        .msg-other .msg-bubble { background: #3a3a3c; border-radius: 20px 20px 20px 0; color: #fff; }
+        .chat-input-area { padding: 15px; background: var(--cube-bg); border-top: 1px solid var(--border-color); display: flex; gap: 10px; align-items: center; padding-bottom: calc(15px + env(safe-area-inset-bottom)); }
+        .chat-input-area input { flex: 1; background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-light); padding: 14px 20px; border-radius: 25px; font-size: 15px; outline: none; }
+        .chat-send-btn { background: var(--apple-blue); border: none; width: 48px; height: 48px; border-radius: 50%; display: flex; justify-content: center; align-items: center; cursor: pointer; flex-shrink: 0; }
+        .chat-send-btn svg { width: 22px; height: 22px; fill: white; margin-right: 3px; }
+
+        .stories-container { display: flex; gap: 15px; overflow-x: auto; padding: 0 5% 20px; scrollbar-width: none; margin-bottom: 5px; }
+        .stories-container::-webkit-scrollbar { display: none; }
+        .story-bubble { width: 65px; height: 65px; border-radius: 50%; padding: 3px; background: linear-gradient(45deg, #f09433, #bc1888); cursor: pointer; flex-shrink: 0; position:relative; }
+        .story-bubble img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--bg-main); background: #111; }
+        .story-views-badge { position:absolute; bottom:-8px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.85); border:1px solid rgba(255,255,255,0.2); color:white; font-size:10px; padding:2px 8px; border-radius:12px; font-weight:800; white-space:nowrap; z-index:10; backdrop-filter:blur(5px); }
+        
+        .story-viewer-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 3000; display: none; flex-direction: column; }
+        .story-progress-container { width: 100%; padding: 10px 5%; display: flex; gap: 5px; position: absolute; top: 0; z-index: 3001; }
+        .story-progress-bar { height: 3px; background: rgba(255,255,255,0.3); flex: 1; border-radius: 3px; overflow: hidden; }
+        .story-progress-inner { height: 100%; width: 0%; background: #fff; }
+        .story-header { position: absolute; top: 25px; left: 0; width: 100%; padding: 0 5%; display: flex; justify-content: space-between; align-items: center; z-index: 3001; }
+        .story-dev-info { display: flex; align-items: center; gap: 10px; color: white; font-weight: 800; font-size: 15px; }
+        .story-close { width: 30px; height: 30px; fill: white; cursor: pointer; }
+        .story-image { width: 100%; height: 100%; object-fit: cover; }
+        
+        .story-reactions-bar { position: absolute; bottom: 100px; left: 0; width: 100%; padding: 0 5%; display: flex; justify-content: center; gap: 20px; z-index: 3001; }
+        .reaction-btn { background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.2); border-radius: 30px; padding: 10px 20px; font-size: 24px; cursor: pointer; backdrop-filter: blur(5px); color: white; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
+        .reaction-btn:active { transform: scale(1.2); }
+        
+        .story-owner-stats { position: absolute; top: 80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); padding: 10px 20px; border-radius: 20px; display: flex; gap: 15px; color: white; font-size: 14px; font-weight: bold; z-index: 3001; backdrop-filter: blur(5px); border: 1px solid var(--apple-blue); }
+
+        .story-footer { position: absolute; bottom: 30px; left: 0; width: 100%; padding: 0 5%; text-align: center; z-index: 3001; }
+        .story-text { color: white; font-size: 18px; font-weight: 800; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .story-action-btn { background: var(--apple-blue); color: white; padding: 14px 30px; border-radius: 25px; font-size: 16px; font-weight: 800; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+
+        .global-banner { background: linear-gradient(45deg, #FF3131, #FF914D); color: #fff; padding: 12px 15px; border-radius: 16px; margin: 0 5% 15px; font-weight: 800; font-size: 14px; display: none; text-align: center; }
+        .search-container { margin: 0 5% 15px; position: relative; }
+        .search-container input { width: 100%; background: var(--input-bg); border: 1px solid var(--border-color); color: var(--text-light); padding: 12px 45px 12px 15px; border-radius: 12px; font-size: 16px; outline: none; }
+        .search-icon { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); opacity: 0.7; }
+        .search-icon svg { width: 18px; height: 18px; fill: var(--text-gray); }
+        .chips-container { display: flex; gap: 10px; overflow-x: auto; padding: 0 5% 20px; scrollbar-width: none; }
+        .chips-container::-webkit-scrollbar { display: none; }
+        .chip { padding: 8px 18px; background: var(--input-bg); border-radius: 20px; white-space: nowrap; font-size: 13px; font-weight: 800; cursor: pointer; border: 1px solid var(--border-color); color: var(--text-light); }
+        .chip.active { background: var(--apple-blue); color: white; border-color: var(--apple-blue); }
+
+        .section { display: none; animation: fadeUp 0.5s; max-width: 800px; margin: 0 auto; padding: 0 5%; position: relative; z-index: 1; }
+        .section.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .carousel-container { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 15px; padding: 0 5% 25px; scrollbar-width: none; margin: 0 -5%; }
+        .carousel-container::-webkit-scrollbar { display: none; }
+        .carousel-slide { min-width: 85%; scroll-snap-align: center; border-radius: 24px; overflow: hidden; position: relative; border: 1px solid var(--border-color); background: var(--card-bg); cursor: pointer; }
+        .carousel-slide img { width: 100%; height: 220px; object-fit: cover; opacity: 0.85; }
+        .carousel-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 20px 20px; background: linear-gradient(to top, rgba(0,0,0,0.95), transparent); pointer-events:none; }
+        .carousel-tag { color: #ff9f0a; font-size: 12px; font-weight: 900; margin-bottom: 5px; }
+        .carousel-title { font-size: 26px; font-weight: 900; color: white; }
+        
+        .section-subtitle { font-size: 22px; font-weight: 800; margin: 20px 0 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; display: flex; justify-content: space-between; align-items: center; color: var(--text-light); }
+        
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 15px; }
+        .app-cube { background: var(--cube-bg); backdrop-filter: blur(15px); border-radius: 20px; padding: 15px 10px; text-align: center; border: 1px solid var(--border-color); cursor: pointer; transition: 0.3s transform; position: relative; }
+        .app-cube:active { transform: scale(0.95); }
+        .app-cube img { width: 75px; height: 75px; border-radius: 22%; object-fit: cover; margin-bottom: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .app-cube h3 { font-size: 14px; font-weight: 800; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-light); }
+        .app-cube p { font-size: 11px; color: var(--text-gray); }
+
+        .editors-choice-cube { border: 2px solid #ffd700 !important; box-shadow: 0 0 15px rgba(255, 215, 0, 0.2) !important; background: rgba(255, 215, 0, 0.05); }
+        .crown-badge { position: absolute; top: -10px; right: -10px; font-size: 24px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5)); transform: rotate(15deg); }
+
+        .ios-get-btn { background: var(--btn-gray); color: var(--apple-blue); font-size: 15px; font-weight: 800; padding: 7px 22px; border-radius: 20px; border: none; cursor: pointer; transition: 0.3s; }
+        .btn-red { background: rgba(255, 69, 58, 0.15); color: #ff453a; }
+        
+        .tab-bar { position: fixed; bottom: 0; left: 0; right: 0; height: var(--safe-area-bottom); background: var(--sidebar-bg); backdrop-filter: blur(30px); border-top: 1px solid var(--border-color); display: flex; justify-content: center; padding-top: 12px; z-index: 1000; }
+        .tab-item { display: flex; flex-direction: column; align-items: center; color: var(--text-gray); cursor: pointer; }
+        .tab-item.active { color: var(--apple-blue); }
+        .tab-icon svg { width: 24px; height: 24px; fill: currentColor; margin-bottom: 4px; }
+        .tab-text { font-size: 11px; font-weight: 700; }
+        
+        .bg-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); z-index: -1; display: none; transition: 0.3s; }
+        .sidebar-overlay { position: fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.5); z-index: 1500; display: none; }
+        .sidebar-overlay.active { display: block; }
+        .sidebar { position: fixed; top:0; right:-280px; width: 280px; height: 100%; background: var(--sidebar-bg); z-index: 1600; transition: right 0.3s; padding: 30px 20px; display: flex; flex-direction: column; gap: 25px; }
+        .sidebar.active { right:0; }
+        .sidebar-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 20px; }
+        .sidebar-header h3 { font-size: 24px; font-weight: 900; color: var(--apple-blue); }
+        .close-sidebar { width: 36px; height: 36px; background: var(--btn-gray); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .close-sidebar svg { width: 18px; height: 18px; fill: var(--text-light); }
+        .sidebar-item { display: flex; align-items: center; gap: 15px; padding: 15px 20px; background: var(--input-bg); border-radius: 16px; cursor: pointer; color: var(--text-light); }
+        .sidebar-item svg { width: 26px; height: 26px; fill: var(--apple-blue); }
+        .sidebar-item span { font-size: 18px; font-weight: 700; }
+        
+        .language-switcher { margin-top: auto; display: flex; justify-content: space-around; }
+        .lang-btn { background: transparent; border: none; color: var(--text-gray); font-weight: 700; padding: 8px 16px; cursor: pointer; }
+        .lang-btn.active { background: var(--apple-blue); color: white; border-radius: 30px; }
+        
+        .modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); z-index: 2000; display: none; align-items: flex-end; }
+        .modal-content { background: var(--modal-bg); width: 100%; height: 92vh; border-radius: 32px 32px 0 0; padding: 35px 25px; position: relative; overflow-y: auto; color: var(--text-light); }
+        .close-modal { position: absolute; top: 20px; left: 20px; background: var(--btn-gray); border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .close-modal svg { width: 14px; height: 14px; fill: var(--text-light); }
+        .modal-header { display: flex; gap: 20px; align-items: center; margin-bottom: 15px; }
+        .modal-icon { width: 110px; height: 110px; border-radius: 22%; object-fit: cover; }
+        .modal-title { font-size: 24px; font-weight: 900; margin-bottom: 4px; }
+        .modal-meta { color: var(--text-gray); font-size: 14px; line-height: 1.6; }
+        .modal-get-btn { background: var(--apple-blue); color: white; width: 100%; padding: 16px; border-radius: 18px; font-size: 17px; font-weight: 800; border: none; cursor: pointer; transition: 0.3s; }
+        .modal-desc-title { font-size: 20px; font-weight: 900; margin-bottom: 12px; }
+        .modal-desc { font-size: 15px; line-height: 1.7; color: var(--text-gray); white-space: pre-line; }
+        
+        .rating-stats-box { display:flex; align-items:center; gap:15px; margin-bottom:20px; padding:20px; background:var(--input-bg); border-radius:20px; border: 1px solid var(--border-color); }
+        .rating-num-big { font-size: 42px; font-weight: 900; color: var(--text-light); line-height: 1; }
+        .rating-stars-small { color: #ffd700; font-size: 13px; margin: 5px 0; }
+        .rating-count-small { font-size: 11px; color: var(--text-gray); font-weight: bold; }
+        .rating-bars-wrap { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .rating-bar-row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-gray); font-weight: 800; }
+        .rating-bar-bg { flex: 1; height: 6px; background: rgba(118, 118, 128, 0.2); border-radius: 3px; overflow: hidden; }
+        .rating-bar-fill { height: 100%; width: 0%; background: var(--apple-blue); border-radius: 3px; transition: width 1s ease-out; }
+
+        .dev-stats-container { display: flex; gap: 15px; margin-bottom: 25px; }
+        .dev-stat-card { flex: 1; background: var(--cube-bg); padding: 20px; border-radius: 22px; text-align: center; border: 1px solid var(--border-color); }
+        .dev-stat-num { font-size: 30px; font-weight: 900; color: var(--text-light); }
+        .dev-stat-label { font-size: 12px; color: var(--apple-blue); font-weight: 800; }
+        
+        .ios-form-group { background: var(--cube-bg); border-radius: 22px; padding: 0 20px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+        .ios-input-row { display: flex; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--border-color); }
+        .ios-input-row:last-child { border-bottom: none; }
+        .ios-input-row label { width: 95px; font-size: 15px; font-weight: 700; color: var(--text-light);}
+        .ios-input-row input, .ios-input-row select, .ios-input-row textarea { flex: 1; background: none; border: none; color: var(--text-light); outline: none; font-size: 15px; }
+        .custom-file-upload { flex: 1; display: flex; align-items: center; gap: 8px; background: var(--input-bg); padding: 12px 15px; border-radius: 14px; cursor: pointer; color: var(--apple-blue); font-size: 14px; font-weight: 700; }
+        .custom-file-upload input[type="file"] { display: none; }
+        .custom-file-upload svg { width: 18px; height: 18px; fill: currentColor; }
+        .file-name-display { font-size: 12px; color: var(--text-gray); margin-top: 6px; display: block;}
+        .btn-large { background: var(--apple-blue); color: white; width: 100%; padding: 16px; border-radius: 18px; font-size: 16px; font-weight: 800; border: none; cursor: pointer; margin-bottom: 15px; }
+        
+        .progress-container { width: 100%; background: var(--border-color); border-radius: 10px; margin-top: 15px; overflow: hidden; display: none; height: 12px; }
+        .progress-bar { height: 100%; width: 0%; background: var(--apple-blue); transition: width 0.3s; }
+        .progress-text { text-align: center; color: var(--apple-blue); font-size: 13px; font-weight: 700; margin-top: 8px; display: none; }
+        .loader-container { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 0; gap: 15px; }
+        .spinner { width: 36px; height: 36px; border: 4px solid var(--border-color); border-top-color: var(--apple-blue); border-radius: 50%; animation: spin 1s linear infinite; }
+        
+        .super-admin-panel { background: var(--modal-bg); border: 1px solid var(--apple-blue); border-radius: 28px; padding: 35px 25px; }
+        .custom-alert-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 9999; display: none; align-items: center; justify-content: center; }
+        .custom-alert-box { background: var(--sidebar-bg); width: 280px; border-radius: 18px; text-align: center; color: var(--text-light); }
+        .custom-alert-title { padding: 22px 20px; font-size: 16px; font-weight: 700; border-bottom: 1px solid var(--border-color); }
+        .custom-alert-buttons { display: flex; }
+        .custom-alert-btn { flex: 1; padding: 15px; border: none; background: transparent; font-size: 16px; font-weight: 700; cursor: pointer; color: var(--text-light); }
+        .custom-alert-cancel { color: var(--apple-blue); border-left: 1px solid var(--border-color); }
+        .custom-alert-confirm { color: #ff453a; }
+        
+        html[dir="ltr"] .sidebar { right: auto; left: -280px; }
+        html[dir="ltr"] .sidebar.active { left: 0; right: auto; }
+        html[dir="ltr"] .search-icon { right: auto; left: 15px; }
+        html[dir="ltr"] .ios-app-info { margin-right: 10px; margin-left: 15px; }
+        html[dir="ltr"] .modal-header { flex-direction: row-reverse; }
+        html[dir="ltr"] .close-modal { left: auto; right: 20px; }
+        html[dir="ltr"] .page-header { flex-direction: row; }
+        .verified-badge { width:15px; height:15px; fill:var(--apple-blue); vertical-align:text-bottom; margin-right:4px; margin-left:4px; display:inline-block; }
+
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 18px; margin-bottom: 15px; border: 1px solid var(--border-color); background: #000; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="chat-overlay" id="devChatOverlay">
+        <div class="chat-modal">
+            <div class="chat-header">
+                <h3>💬 مجتمع المطورين</h3>
+                <button class="chat-close" onclick="closeDevChat()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </div>
+            <div class="chat-messages" id="chatMessagesBox"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatMsgInput" placeholder="اكتب رسالتك للمطورين..." onkeyup="if(event.key === 'Enter') sendChatMessage()">
+                <button class="chat-send-btn" onclick="sendChatMessage()">
+                    <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="story-viewer-overlay" id="storyViewerOverlay" onclick="nextStory()">
+        <div class="story-progress-container"><div class="story-progress-bar"><div class="story-progress-inner" id="storyProgressBarInner"></div></div></div>
+        <div class="story-header">
+            <div class="story-dev-info"><img id="storyDevImg" src="" style="width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--apple-blue);"><span id="storyDevName">المطور</span></div>
+            <svg class="story-close" onclick="event.stopPropagation(); closeStory();" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </div>
+        
+        <div class="story-owner-stats" id="storyOwnerStats" style="display:none;">
+            <span>👁️ <span id="soViews">0</span></span>
+            <span>❤️ <span id="soLove">0</span></span>
+            <span>🔥 <span id="soFire">0</span></span>
+            <span>👍 <span id="soLike">0</span></span>
+        </div>
+
+        <img class="story-image" id="storyImage" src="">
+        
+        <div class="story-reactions-bar" id="storyReactionsBar" onclick="event.stopPropagation();">
+            <button class="reaction-btn" onclick="reactToStory('love')">❤️</button>
+            <button class="reaction-btn" onclick="reactToStory('fire')">🔥</button>
+            <button class="reaction-btn" onclick="reactToStory('like')">👍</button>
+        </div>
+
+        <div class="story-footer" onclick="event.stopPropagation();">
+            <div class="story-text" id="storyText">وصف الحالة هنا...</div>
+            <button class="story-action-btn" id="storyActionBtn">عرض التطبيق 🔥</button>
+        </div>
+    </div>
+
+    <div class="bg-overlay" id="bgOverlay"></div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar(event)"></div>
+    
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header"><h3 id="sidebarTitle">القائمة</h3><div class="close-sidebar" onclick="closeSidebar()"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></div></div>
+        <div class="sidebar-item" onclick="sidebarAction('developer')"><svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.1L9.6 6.8 7.3 9 2.4 4.1C1.1 6.5 1.5 9.4 3.5 11.3c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l1.8-1.8c.4-.4.4-1 0-1.4z"/></svg><span id="sidebarDev">المطور</span></div>
+        <div class="sidebar-item" onclick="sidebarAction('auth')"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span id="sidebarAccount">الحساب</span></div>
+        <a href="https://t.me/MAK_16" target="_blank" style="text-decoration: none; color: inherit;"><div class="sidebar-item"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.89 8.231l-1.993 9.336c-.145.653-.528.818-1.084.508l-3-2.211-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.121l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.458c.538-.196 1.006.128.856.884z"/></svg><span id="sidebarContact">تواصل معنا</span></div></a>
+        <div class="language-switcher"><button class="lang-btn active" id="langAr" onclick="setLanguage('ar')">العربية</button><button class="lang-btn" id="langEn" onclick="setLanguage('en')">English</button></div>
+    </div>
+
+    <main id="home" class="section active">
+        <div class="page-header">
+            <h1 class="page-title" id="homeTitle">متجر M A K</h1>
+            <div class="header-actions">
+                <div class="menu-icon" onclick="toggleTheme()" id="themeBtn" title="تغيير المظهر"><svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></svg></div>
+                <div class="menu-icon" onclick="toggleSidebar()"><svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg></div>
+            </div>
+        </div>
+        
+        <div class="stories-container" id="storiesBar" style="display:none;"></div>
+        <div id="globalAnnouncement" class="global-banner"></div>
+        
+        <div class="search-container">
+            <span class="search-icon"><svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></span>
+            <input type="text" id="searchInput" placeholder="بحث في المتجر..." onkeyup="if(event.key === 'Enter') handleSearch()">
+        </div>
+        
+        <div class="chips-container" id="categoryChips">
+            <div class="chip active" onclick="setCategoryFilter('All', this)">الكل</div>
+            <div class="chip" onclick="setCategoryFilter('أدوات وبرامج', this)">أدوات وبرامج</div>
+            <div class="chip" onclick="setCategoryFilter('تطبيقات TV', this)">تطبيقات TV</div>
+            <div class="chip" onclick="setCategoryFilter('ألعاب', this)">ألعاب</div>
+            <div class="chip" onclick="setCategoryFilter('تطبيقات إسلامية', this)">إسلامية</div>
+        </div>
+
+        <div id="loading-store" class="loader-container"><div class="spinner"></div><div class="loader-text" id="loading-text">جاري التحميل...</div></div>
+        
+        <div id="featured-container"></div>
+        <h3 class="section-subtitle" id="store-title" style="display:none; padding: 0 5%; border:none;">نتائج البحث <button class="clear-filter-btn" id="clearFilterBtn" onclick="clearFilters()">إلغاء ✖</button></h3>
+        <div id="apps-container" class="grid-container" style="padding: 0 5%;"></div>
+    </main>
+
+    <main id="auth" class="section">
+        <div class="page-header"><h1 class="page-title" id="authTitle">الحساب والأمان</h1></div>
+        
+        <div id="otpAuthBox" style="padding: 0 5%;">
+            <div class="bot-link-box">
+                <a href="https://t.me/mak161_bot" target="_blank">
+                    <svg viewBox="0 0 24 24" style="width:24px; fill:var(--apple-blue);"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.18-.08-.05-.19-.02-.27 0l-3.85 2.44c-.5.35-1 .52-1.45.51-.49-.01-1.42-.28-2.12-.5-.85-.26-1.53-.41-1.48-.87.03-.23.36-.48.98-.75 3.82-1.67 6.38-2.77 7.66-3.3 3.65-1.51 4.41-1.77 4.9-1.78.11 0 .35.03.48.14.11.09.14.22.15.34-.01.07-.01.21-.02.26z"/></svg>
+                    فتح بوت الأمان (MAK Bot)
+                </a>
+                <p>يجب الدخول للبوت والضغط على Start أولاً لتتمكن من استلام كود الدخول.</p>
+            </div>
+
+            <div class="ios-form-group">
+                <div class="ios-input-row" style="position:relative;">
+                    <label>اليوزرنيم</label>
+                    <input type="text" id="logUser" placeholder="يوزر تليجرام (بدون @)">
+                    <button onclick="requestOTP(event)" style="position:absolute; left:0; background:var(--apple-blue); color:white; border:none; padding:6px 12px; border-radius:12px; font-size:12px; font-weight:bold; cursor:pointer; box-shadow:0 2px 5px rgba(10,132,255,0.3);">إرسال الكود 🔄</button>
+                </div>
+                <div class="ios-input-row"><label>كود OTP</label><input type="number" id="logOTP" placeholder="الكود الذي وصلك"></div>
+            </div>
+            
+            <button class="btn-large" id="loginBtn" onclick="submitOTP()">تأكيد وتسجيل الدخول</button>
+            <div id="auth-status" style="text-align:center; margin-top:10px; color:#ff453a; font-weight:700;"></div>
+        </div>
+
+        <div id="superAdminBox" class="super-admin-panel" style="display:none; margin: 0 5%;">
+            <h2 style="color:var(--apple-blue); margin-bottom:20px; text-align:center; font-weight:900;">إدارة المتجر 👑</h2>
+            
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px; border-color:#af52de;">
+                <label style="color:#af52de; font-weight:bold;">🏪 إعدادات هوية المتجر</label>
+                <input type="text" id="adminStoreName" placeholder="اسم المتجر الجديد..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;">
+                <button class="btn-large" style="margin-bottom:0; background:#af52de;" onclick="saveStoreName()">حفظ الاسم</button>
+
+                <label class="custom-file-upload" style="margin-top:10px; justify-content:center;">
+                    <input type="file" id="adminStoreLogo" accept="image/*" onchange="uploadStoreLogo(this)">
+                    <svg viewBox="0 0 24 24"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg> 
+                    تغيير لوجو المتجر
+                </label>
+                <div id="logo-status" style="text-align:center; font-size:12px; color:#34c759;"></div>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px;">
+                <label style="color:var(--text-light); font-weight:bold;">📢 إرسال إشعار للمطورين</label>
+                <textarea id="adminBroadcastInput" rows="2" placeholder="اكتب رسالتك هنا..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;"></textarea>
+                <button class="btn-large" id="broadcastBtn" style="margin-bottom:0; background:#ff2d55;" onclick="sendBroadcastMessage()">إرسال للجميع 🚀</button>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px;">
+                <label style="color:var(--text-light); font-weight:bold;">تعديل رتبة مطور</label>
+                <input type="text" id="adminRankDevInput" placeholder="اكتب اسم المطور..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;">
+                <select id="adminRankSelect" style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;">
+                    <option value="مطور مبتدئ 🥉">مطور مبتدئ 🥉</option>
+                    <option value="مطور نشط 🏅">مطور نشط 🏅</option>
+                    <option value="مطور محترف 🥈">مطور محترف 🥈</option>
+                    <option value="مطور ماسي 💎">مطور ماسي 💎</option>
+                </select>
+                <button class="btn-large" style="margin-bottom:0; background:#af52de;" onclick="updateDevRank()">تغيير الرتبة</button>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px;">
+                <label style="color:var(--text-light); font-weight:bold;">👑 اختيار الإدارة (التاج الذهبي)</label>
+                <input type="text" id="adminEditorChoiceInput" placeholder="اكتب اسم التطبيق المختار..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;">
+                <button class="btn-large" style="margin-bottom:0; background:#ff9f0a;" onclick="saveEditorsChoice()">تتويج التطبيق 👑</button>
+            </div>
+            
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px;">
+                <label style="color:var(--text-light); font-weight:bold;">توثيق مطور (علامة زرقاء)</label>
+                <input type="text" id="adminVerifyInput" placeholder="اكتب اسم المطور بالضبط..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;">
+                <button class="btn-large" id="verifyDevBtn" style="margin-bottom:0; background:#34c759;" onclick="toggleVerifyDev()">توثيق / سحب التوثيق</button>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px; border-color:#007AFF;">
+                <label style="color:var(--apple-blue); font-weight:bold;">💸 كود الإعلانات (HTML / JS)</label>
+                <textarea id="adminAdCodeInput" rows="3" placeholder="ضع كود الإعلان من الشركة هنا..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;"></textarea>
+                <button class="btn-large" style="margin-bottom:0; background:var(--apple-blue);" onclick="saveAdCode()">حفظ الإعلانات</button>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px; border-color:#ff9f0a;">
+                <label style="color:#ff9f0a; font-weight:bold;">🗑️ حذف الحالات (Stories)</label>
+                <button class="btn-large" style="margin-bottom:0; background:#ff9f0a;" onclick="deleteAllStories()">تصفير الحالات 🗑️</button>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px; border-color:#ff453a;">
+                <label style="color:#ff453a; font-weight:bold;">⚠️ تصفير المتجر (حذف كل شيء)</label>
+                <button class="btn-large btn-red" style="margin-bottom:0;" onclick="deleteAllApps()">حذف كل التطبيقات 🗑️</button>
+            </div>
+
+            <div class="ios-form-group" style="padding:15px; display:flex; flex-direction:column; gap:10px; border-color:#ff2d55;">
+                <label style="color:#ff2d55; font-weight:bold;">🚫 حظر مطور من المتجر</label>
+                <input type="text" id="banUsername" placeholder="اسم المطور للحظر..." style="background:var(--input-bg); padding:12px; border-radius:10px; border:none; color:var(--text-light); font-family:inherit;">
+                <button class="btn-large" style="margin-bottom:0; background:#ff2d55;" onclick="banDevUser()">تأكيد الحظر</button>
+            </div>
+
+            <button class="btn-large btn-red" onclick="closeSuperAdmin()">إغلاق اللوحة</button>
+            <div id="admin-status" style="text-align:center; margin-top:10px; font-weight:800;"></div>
+        </div>
+    </main>
+
+    <main id="developer" class="section">
+        <div class="page-header"><h1 class="page-title" id="devTitle">لوحة التحكم</h1><button class="ios-get-btn btn-red" style="padding:8px 20px;" id="logoutBtn" onclick="logout()">خروج</button></div>
+        
+        <button class="btn-large" style="background:#5856D6; display:flex; justify-content:center; align-items:center; gap:10px;" onclick="openDevChat()">
+            <svg viewBox="0 0 24 24" style="width:24px; height:24px; fill:white;"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+            مجتمع المطورين (دردشة)
+        </button>
+
+        <div class="dev-stats-container">
+            <div class="dev-stat-card"><div class="dev-stat-num" id="devTotalApps">0</div><div class="dev-stat-label" id="devAppsLabel">تطبيقاتي</div></div>
+            <div class="dev-stat-card"><div class="dev-stat-num" id="devTotalDowns" style="color:#34c759;">0</div><div class="dev-stat-label" id="devDownloadsLabel">التحميلات</div></div>
+        </div>
+        
+        <button class="ios-get-btn" style="width:100%; margin-bottom:20px; display:flex; justify-content:center; align-items:center; gap:10px; padding:12px; background:var(--input-bg); color:var(--text-light); border:1px solid var(--border-color);" onclick="shareDevProfile()">
+            <svg viewBox="0 0 24 24" style="width:20px; height:20px; fill:var(--apple-blue);"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg> 
+            مشاركة ملفي كمطور 👨‍💻
+        </button>
+
+        <div style="display:flex; gap:10px; margin-bottom: 25px;">
+            <button class="btn-large" id="uploadNewBtn" onclick="toggleForm('upload-form')" style="margin-bottom:0; flex:1;">+ رفع تطبيق</button>
+            <button class="btn-large" style="margin-bottom:0; flex:1; background: linear-gradient(45deg, #f09433, #dc2743);" onclick="openStoryForm()">+ إضافة حالة</button>
+        </div>
+
+        <div id="story-form" style="display:none; margin-bottom: 30px;">
+            <h3 style="margin:10px 0 20px; font-size:18px; color:var(--text-light);">نشر حالة (Story) لمدة 24 ساعة</h3>
+            <div class="ios-form-group">
+                <div class="ios-input-row"><label>الرسالة</label><input type="text" id="storyTextInput" placeholder="مثال: تحديث جديد متوفر الآن!" maxlength="40"></div>
+                <div class="ios-input-row"><label>التطبيق</label><select id="storyAppSelect"></select></div>
+                <div class="ios-input-row"><label>صورة جذابة</label><div style="flex:1;"><label class="custom-file-upload"><input type="file" id="storyImgInput" accept="image/*" onchange="updateFileName(this, 'stImgName')"><svg viewBox="0 0 24 24"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg> اختر صورة</label><span id="stImgName" class="file-name-display"></span></div></div>
+            </div>
+            <button class="btn-large" id="uploadStoryBtn" onclick="uploadStory()">نشر الحالة 🔥</button>
+            <div class="progress-container" id="storyProgressContainer"><div class="progress-bar" id="storyProgressBar"></div></div>
+            <div class="progress-text" id="storyProgressText">0%</div>
+            <div id="story-status" style="text-align:center; color:var(--apple-blue); font-weight:700; margin-top:10px;"></div>
+        </div>
+
+        <div id="upload-form" style="display:none; margin-bottom: 30px;">
+            <div class="ios-form-group">
+                <div class="ios-input-row"><label id="appNameLabel">الاسم</label><input type="text" id="appName" placeholder="اسم التطبيق"></div>
+                <div class="ios-input-row" style="align-items:flex-start;"><label style="margin-top:15px;" id="appDescLabel">الوصف</label><textarea id="appDesc" rows="3" placeholder="اكتب وصفاً جذاباً..."></textarea></div>
+                <div class="ios-input-row"><label id="appCatLabel">القسم</label><select id="appCat"><option>أدوات وبرامج</option><option>تطبيقات TV</option><option>ألعاب</option><option>تطبيقات إسلامية</option></select></div>
+                <div class="ios-input-row"><label id="appVerLabel">الإصدار</label><input type="text" id="appVer" placeholder="1.0"></div>
+                <div class="ios-input-row"><label>فيديو ترويجي</label><input type="text" id="appTrailer" placeholder="رابط YouTube (اختياري)"></div>
+                
+                <div class="ios-input-row"><label id="appIconLabel">أيقونة</label><div style="flex:1;"><label class="custom-file-upload"><input type="file" id="appImg" accept="image/*" onchange="updateFileName(this, 'upImgName')"><svg viewBox="0 0 24 24"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg> اختر الأيقونة</label><span id="upImgName" class="file-name-display"></span></div></div>
+                <div class="ios-input-row"><label id="appFileLabel">ملف APK</label><div style="flex:1;"><label class="custom-file-upload"><input type="file" id="appFile" accept=".apk" onchange="updateFileName(this, 'upFileName')"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> اختر الملف</label><span id="upFileName" class="file-name-display"></span></div></div>
+            </div>
+            <button class="btn-large" id="uploadBtn" onclick="uploadApp()">إرسال للسيرفر</button>
+            <div class="progress-container" id="uploadProgressContainer"><div class="progress-bar" id="uploadProgressBar"></div></div>
+            <div class="progress-text" id="uploadProgressText">0%</div>
+            <div id="up-status" style="text-align:center; color:var(--apple-blue); font-weight:700; margin-top:10px;"></div>
+        </div>
+
+        <div id="edit-form" style="display:none; margin-bottom: 30px;">
+            <h3 style="margin:10px 0 20px; font-size:18px; color:var(--text-light);" id="editTitle">تحديث التطبيق</h3>
+            <input type="hidden" id="editId">
+            <div class="ios-form-group">
+                <div class="ios-input-row"><label id="editNameLabel">الاسم</label><input type="text" id="editName"></div>
+                <div class="ios-input-row" style="align-items:flex-start;"><label style="margin-top:15px;" id="editDescLabel">الوصف</label><textarea id="editDesc" rows="3"></textarea></div>
+                <div class="ios-input-row"><label id="editVerLabel">الإصدار</label><input type="text" id="editVer"></div>
+                <div class="ios-input-row"><label>فيديو ترويجي</label><input type="text" id="editTrailer" placeholder="رابط YouTube (اختياري)"></div>
+                
+                <div class="ios-input-row"><label id="editIconLabel">أيقونة</label><div style="flex:1;"><label class="custom-file-upload"><input type="file" id="editImg" accept="image/*" onchange="updateFileName(this, 'edImgName')"><svg viewBox="0 0 24 24"><path d="M19 7v2.99s-1.99.01-2 0V7h-3s.01-1.99 0-2h3V2h2v3h3v2h-3zm-3 4V8h-3V5H5c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-8h-3zM5 19l3-4 2 3 3-4 4 5H5z"/></svg> تحديث (اختياري)</label><span id="edImgName" class="file-name-display"></span></div></div>
+                <div class="ios-input-row"><label id="editFileLabel">ملف APK</label><div style="flex:1;"><label class="custom-file-upload"><input type="file" id="editFile" accept=".apk" onchange="updateFileName(this, 'edFileName')"><svg viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg> تحديث (اختياري)</label><span id="edFileName" class="file-name-display"></span></div></div>
+            </div>
+            <button class="btn-large" id="editBtn" onclick="submitEdit()">حفظ ونشر التحديث</button>
+            <div class="progress-container" id="editProgressContainer"><div class="progress-bar" id="editProgressBar"></div></div>
+            <div class="progress-text" id="editProgressText">0%</div>
+            <button class="btn-large" style="background:var(--btn-gray); color:var(--text-light);" id="cancelEditBtn" onclick="toggleForm('edit-form')">إلغاء</button>
+            <div id="edit-status" style="text-align:center; color:var(--apple-blue); font-weight:700; margin-top:10px;"></div>
+        </div>
+        
+        <h3 class="section-subtitle" id="manageAppsTitle">إدارة تطبيقاتي</h3>
+        <div id="loading-dev" class="loader-container"><div class="spinner"></div><div class="loader-text" id="loadingDevText">جاري التحميل...</div></div>
+        <div id="dev-apps-container"></div>
+    </main>
+
+    <div class="tab-bar">
+        <div class="tab-item active" onclick="switchTab('home', this)"><div class="tab-icon"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></svg></div><div class="tab-text" id="tabApps">التطبيقات</div></div>
+    </div>
+
+    <div class="modal-overlay" id="appModal" onclick="closeModal(event)">
+        <div class="modal-content">
+            <button class="close-modal" onclick="document.getElementById('appModal').style.display='none'"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            <div class="modal-header">
+                <img id="modalIcon" src="" class="modal-icon">
+                <div><h2 class="modal-title" id="modalName">التطبيق</h2><div class="modal-meta" id="modalMeta">القسم</div></div>
+            </div>
+            
+            <div id="modalMediaContainer" style="margin-bottom: 20px; margin-top: 15px;"></div>
+            
+            <div style="display:flex; gap:10px; margin-bottom: 30px;">
+                <button class="modal-get-btn" id="modalDownload" style="margin-bottom:0; flex:1;">تنزيل التطبيق</button>
+                <button class="ios-get-btn" id="modalShare" style="padding:0; width:56px; height:56px; border-radius:18px; display:flex; justify-content:center; align-items:center; background:var(--input-bg);" onclick="shareApp()">
+                    <svg viewBox="0 0 24 24" style="width:24px; height:24px; fill:var(--apple-blue);"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92 1.61 0 2.92-1.31 2.92-2.92s-1.31-2.92-2.92-2.92z"/></svg>
+                </button>
+            </div>
+
+            <div class="modal-desc-title" id="modalDescTitle">الوصف</div>
+            <div class="modal-desc" id="modalDesc">الوصف...</div>
+
+            <div class="modal-desc-title" style="margin-top:25px;">التقييمات والتعليقات</div>
+            
+            <div class="rating-stats-box" id="detailedRatingStats">
+                <div style="text-align:center;">
+                    <div class="rating-num-big" id="avgRatingNumber">0.0</div>
+                    <div class="rating-stars-small" id="avgRatingStars">☆☆☆☆☆</div>
+                    <div class="rating-count-small" id="totalReviewsCount">0 تقييم</div>
+                </div>
+                <div class="rating-bars-wrap" id="ratingBars"></div>
+            </div>
+            
+            <div id="commentsContainer" style="max-height: 200px; overflow-y: auto; margin-bottom: 20px; padding:10px; background:var(--input-bg); border-radius:15px;"></div>
+            
+            <div id="addCommentBox" style="background:var(--cube-bg); padding:15px; border-radius:20px; border:1px solid var(--border-color);">
+                <input type="text" id="guestNameInput" placeholder="اكتب اسمك هنا للتعليق..." style="width:100%; background:var(--input-bg); color:var(--text-light); border:none; padding:12px; border-radius:12px; margin-bottom:10px; font-weight:bold; display:none;">
+                <select id="userRatingInput" style="width:100%; background:var(--input-bg); color:var(--text-light); border:none; padding:12px; border-radius:12px; margin-bottom:10px; font-weight:bold;">
+                    <option value="5">⭐⭐⭐⭐⭐ مميز جداً</option>
+                    <option value="4">⭐⭐⭐⭐ رائع</option>
+                    <option value="3">⭐⭐⭐ جيد</option>
+                    <option value="2">⭐⭐ مقبول</option>
+                    <option value="1">⭐ سيء</option>
+                </select>
+                <textarea id="userCommentInput" rows="2" placeholder="أضف تعليقك هنا..." style="width:100%; background:var(--input-bg); color:var(--text-light); border:none; padding:12px; border-radius:12px; margin-bottom:10px; font-family:inherit;"></textarea>
+                <button class="ios-get-btn" style="width:100%; padding:12px; background:var(--apple-blue); color:white;" onclick="submitAppReview()">إرسال التقييم</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-alert-overlay" id="customAlertOverlay">
+        <div class="custom-alert-box">
+            <div class="custom-alert-title" id="customAlertTitle">هل أنت متأكد؟</div>
+            <div class="custom-alert-buttons">
+                <button class="custom-alert-btn custom-alert-cancel" id="alertCancel" onclick="closeCustomConfirm()">إلغاء</button>
+                <button class="custom-alert-btn custom-alert-confirm" id="alertConfirm" onclick="executeConfirm()">تأكيد 🗑️</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ⚠️ مهم جداً: تأكد أن هذا الرابط هو الرابط الجديد الذي يظهر لك بعد عمل New Deploy!
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwzgnpHY-GqctWSo4Ck-dWGIHyQj48opng03XOcr7awtmzJYuHeg9EGk1q01Gxfno48bg/exec";
+        const GOOGLE_API_KEY = "AIzaSyBlWfkdQg6Cr0OlHBCWyAiPe7LrMtQJuOg"; 
+        
+        let currentUser = localStorage.getItem("mak_user") || null;
+        let guestName = localStorage.getItem("mak_guest_name") || null; 
+        let allAppsData = [];
+        let allStoriesData = [];
+        let globalEditorsChoice = "";
+        let devCustomRanks = {}; 
+        let pendingConfirmAction = null;
+        let currentLanguage = localStorage.getItem('mak_lang') || 'ar'; 
+        let currentTheme = localStorage.getItem('mak_theme') || 'dark'; 
+        let currentViewedAppId = null;
+        let currentViewedAppName = ""; 
+        let activeCategoryFilter = "All";
+        let activeDevFilter = null;
+        let globalAdCode = ""; 
+
+        const VERIFIED_SVG = `<svg class="verified-badge" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`;
+        const AVATAR_COLORS = ['#FF3B30', '#FF9500', '#34C759', '#007AFF', '#5856D6', '#FF2D55', '#AF52DE'];
+
+        function applyTheme(theme) {
+            currentTheme = theme; localStorage.setItem('mak_theme', theme);
+            if (theme === 'light') { document.body.classList.add('light-mode'); document.getElementById('themeIcon').innerHTML = '<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>'; } 
+            else { document.body.classList.remove('light-mode'); document.getElementById('themeIcon').innerHTML = '<path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8 11.45h2V19h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8zM12 5.5c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5 6.5-2.91 6.5-6.5-2.91-6.5-6.5-6.5zm0 11c-2.48 0-4.5-2.02-4.5-4.5S9.52 7.5 12 7.5s4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5z"/>'; }
+        }
+        function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+
+        function showCustomConfirm(message, callback) { document.getElementById('customAlertTitle').innerText = message; document.getElementById('customAlertOverlay').style.display = 'flex'; pendingConfirmAction = callback; }
+        function closeCustomConfirm() { document.getElementById('customAlertOverlay').style.display = 'none'; pendingConfirmAction = null; }
+        function executeConfirm() { if(pendingConfirmAction) pendingConfirmAction(); closeCustomConfirm(); }
+        function updateFileName(input, displayId) { const display = document.getElementById(displayId); if(input.files && input.files[0]) display.innerText = input.files[0].name; else display.innerText = ""; }
+        
+        function applyBackground(bgValue) {
+            if(!bgValue || bgValue === "default" || bgValue === "#000000" || bgValue === "#000") { document.body.style.background = "var(--bg-main)"; document.getElementById('bgOverlay').style.display = "none"; } 
+            else if (bgValue.startsWith("http")) { document.body.style.backgroundImage = `url('${bgValue}')`; document.getElementById('bgOverlay').style.display = "block"; } 
+            else { document.body.style.background = bgValue; document.getElementById('bgOverlay').style.display = "none"; }
+        }
+
+        function toggleSidebar() { document.getElementById('sidebarOverlay').classList.toggle('active'); document.getElementById('sidebar').classList.toggle('active'); }
+        function closeSidebar(e) { if(e && e.target.id !== 'sidebarOverlay') return; document.getElementById('sidebarOverlay').classList.remove('active'); document.getElementById('sidebar').classList.remove('active'); }
+        
+        function sidebarAction(target) { 
+            closeSidebar(); 
+            if(target === 'developer') { 
+                if (currentUser) switchTab('developer'); 
+                else switchTab('auth'); 
+            } else if (target === 'auth') { 
+                switchTab('auth'); 
+            } 
+        }
+
+        function switchTab(tabId, el = null) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active')); 
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.tab-item').forEach(l => l.classList.remove('active')); 
+            if(tabId === 'home') document.querySelectorAll('.tab-item')[0].classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            if(tabId === 'home') clearFilters(); 
+            if(tabId === 'developer') loadDevApps();
+        }
+
+        function toggleForm(id) { document.getElementById(id).style.display = document.getElementById(id).style.display === 'block' ? 'none' : 'block'; }
+
+        function safeFetch(payload) { 
+            return fetch(WEB_APP_URL + "?t=" + new Date().getTime(), { method: 'POST', redirect: 'follow', cache: 'no-store', headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).then(r => r.json()); 
+        }
+
+        function requestOTP(event) {
+            event.preventDefault();
+            const tele = document.getElementById('logUser').value.trim();
+            if(!tele) return alert("يرجى كتابة اليوزرنيم أولاً!");
+            const btn = event.target; const originalText = btn.innerText; btn.innerText = "جاري..."; btn.disabled = true;
+            safeFetch({ action: "requestOTP", telegram: tele }).then(res => {
+                btn.innerText = originalText; btn.disabled = false;
+                if(res.success) alert("✅ تم إرسال الكود إلى حسابك في تليجرام!");
+                else if (res.message === "start_bot") alert("⚠️ يجب الدخول للبوت والضغط على Start أولاً لكي يستطيع البوت مراسلتك!");
+                else alert(res.message || "حدث خطأ غير معروف.");
+            }).catch(() => { btn.innerText = originalText; btn.disabled = false; alert("خطأ في الاتصال بالخادم."); });
+        }
+
+        function submitOTP() {
+            const tele = document.getElementById('logUser').value.trim();
+            const otp = document.getElementById('logOTP').value.trim();
+            const status = document.getElementById('auth-status');
+            if(!tele || !otp) { status.innerText = "يرجى كتابة اليوزرنيم وكود الـ OTP"; return; }
+            if(tele === "2401934" && otp === "2401934") { document.getElementById('otpAuthBox').style.display = 'none'; document.getElementById('superAdminBox').style.display = 'block'; return; }
+            document.getElementById('loginBtn').innerText = "جاري التحقق...";
+            safeFetch({ action: "verifyOTP", telegram: tele, otp: otp, username: tele }).then(res => {
+                document.getElementById('loginBtn').innerText = "تأكيد وتسجيل الدخول";
+                if(res.success) { localStorage.setItem("mak_user", res.username); currentUser = res.username; status.style.color = "#34c759"; status.innerText = res.isNew ? "تم إنشاء الحساب بنجاح!" : "تم تسجيل الدخول!"; setTimeout(() => switchTab('home'), 1500); } 
+                else { status.innerText = res.message; }
+            }).catch(() => { document.getElementById('loginBtn').innerText = "تأكيد وتسجيل الدخول"; status.innerText = "خطأ اتصال"; });
+        }
+        
+        function logout() { localStorage.removeItem("mak_user"); currentUser = null; switchTab('home'); }
+        function closeSuperAdmin() { document.getElementById('superAdminBox').style.display = 'none'; document.getElementById('otpAuthBox').style.display = 'block'; document.getElementById('logOTP').value = ''; }
+        
+        function sendBroadcastMessage() {
+            const message = document.getElementById('adminBroadcastInput').value.trim();
+            if (!message) return alert("اكتب رسالة أولاً!");
+            const btn = document.getElementById('broadcastBtn'); btn.disabled = true; btn.innerText = "جاري الإرسال...";
+            safeFetch({ action: "broadcastMessage", message: message }).then(res => {
+                btn.disabled = false; btn.innerText = "إرسال للجميع 🚀";
+                if (res.success) { alert(`تم إرسال الإشعار بنجاح!`); document.getElementById('adminBroadcastInput').value = ''; } 
+                else { alert("حدث خطأ أثناء الإرسال."); }
+            }).catch(() => { btn.disabled = false; btn.innerText = "إرسال للجميع 🚀"; alert("خطأ في الاتصال بالخادم."); });
+        }
+
+        function saveStoreName() {
+            const name = document.getElementById('adminStoreName').value.trim();
+            if(!name) return alert("يرجى كتابة اسم المتجر أولاً!");
+            safeFetch({ action: "updateStoreName", name: name }).then(res => {
+                if(res.success) { alert("تم حفظ اسم المتجر بنجاح!"); loadStoreApps(); }
+            });
+        }
+
+        async function uploadStoreLogo(input) {
+            if(!input.files || input.files.length === 0) return;
+            const file = input.files[0];
+            const status = document.getElementById('logo-status');
+            status.innerText = "جاري رفع اللوجو، يرجى الانتظار...";
+            try {
+                const base64 = await getBase64WithProgress(file, 'uploadProgressBar', 'uploadProgressText'); 
+                const res = await safeFetch({ action: "uploadStoreLogo", imgName: file.name, imgMimeType: file.type, imgBase64: base64 });
+                if(res.success) { status.innerText = "تم رفع وتعيين اللوجو بنجاح!"; loadStoreApps(); }
+                else { status.innerText = "فشل في الرفع."; status.style.color = "red"; }
+            } catch(e) { status.innerText = "حدث خطأ أثناء رفع اللوجو."; status.style.color = "red"; }
+        }
+
+        function updateDevRank() { const devName = document.getElementById('adminRankDevInput').value.trim(); const newRank = document.getElementById('adminRankSelect').value; if(!devName) return alert("اكتب اسم المطور!"); safeFetch({ action: "setDevRank", devName: devName, rank: newRank }).then(res => { if(res.success) { alert("تم تحديث الرتبة بنجاح!"); loadStoreApps(); } else { alert("حدث خطأ أو لم يتم العثور على المطور."); } }); }
+        function saveEditorsChoice() { const appName = document.getElementById('adminEditorChoiceInput').value.trim(); safeFetch({ action: "setEditorsChoice", appName: appName }).then(res => { if(res.success) { alert("تم تعيين اختيار الإدارة بنجاح 👑"); loadStoreApps(); } }); }
+        function toggleVerifyDev() { const devName = document.getElementById('adminVerifyInput').value.trim(); if (!devName) return alert("اكتب اسم المطور!"); const btn = document.getElementById('verifyDevBtn'); btn.disabled = true; btn.innerText = "جاري التنفيذ..."; safeFetch({ action: "toggleVerifyDev", devName: devName }).then(res => { btn.disabled = false; btn.innerText = "توثيق / سحب التوثيق"; if(res.success) { alert(res.newStatus === "Yes" ? "تم توثيق المطور بنجاح ✅" : "تم سحب التوثيق ❌"); loadStoreApps(); } else alert(res.message); }).catch(() => { btn.disabled = false; btn.innerText = "توثيق / سحب التوثيق"; }); }
+        function saveAdCode() { const ad = document.getElementById('adminAdCodeInput').value.trim(); safeFetch({ action: "setAdCode", adCode: ad }).then(res => { if(res.success) { alert("تم حفظ الإعلانات بنجاح!"); loadStoreApps(); } }); }
+        function banDevUser() { const target = document.getElementById('banUsername').value.trim(); if(!target) return alert("اكتب الاسم!"); safeFetch({ action: "banUser", targetUser: target }).then(res => { if(res.success) alert("تم حظر المستخدم بنجاح 🚫."); else alert("المستخدم غير موجود."); }); }
+        
+        function deleteAllApps() { showCustomConfirm("هل أنت متأكد من حذف جميع التطبيقات من المتجر؟ لا يمكن التراجع!", () => { document.getElementById('admin-status').innerText = "جاري تصفير المتجر..."; safeFetch({ action: "deleteAllApps" }).then(res => { if(res.success) { alert("تم حذف جميع التطبيقات بنجاح!"); document.getElementById('admin-status').innerText = ""; loadStoreApps(); } }); }); }
+        function deleteAllStories() { showCustomConfirm("هل أنت متأكد من حذف جميع الحالات؟", () => { document.getElementById('admin-status').innerText = "جاري حذف الحالات..."; safeFetch({ action: "deleteAllStories" }).then(res => { if(res.success) { alert("تم حذف جميع الحالات بنجاح!"); document.getElementById('admin-status').innerText = ""; loadStoreApps(); } }); }); }
+
+        const getBase64WithProgress = (file, progressBarId, progressTextId) => new Promise((resolve, reject) => { 
+            if(!file) resolve(null); 
+            const r = new FileReader(); r.onload = () => resolve(r.result.split(',')[1]); r.onerror = (e) => reject(e);
+            r.readAsDataURL(file); 
+        });
+
+        function getSafeImg(url) { const m = url.match(/id=([a-zA-Z0-9_-]+)/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w600` : url; }
+        function getDriveFileId(url) { if (!url) return null; const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/); return match ? match[1] : null; }
+
+        function shareApp() { if(!currentViewedAppId) return; const shareUrl = window.location.origin + window.location.pathname + "?app=" + currentViewedAppId; const shareTitle = `حمل تطبيق ${currentViewedAppName} من متجر MAK`; if (navigator.share) { navigator.share({ title: currentViewedAppName, text: shareTitle, url: shareUrl }).catch(err => console.log("Share failed:", err)); } else { navigator.clipboard.writeText(shareUrl).then(() => alert("تم نسخ الرابط!")); } }
+        function shareDevProfile() { if(!currentUser) return; const shareUrl = window.location.origin + window.location.pathname + "?dev=" + encodeURIComponent(currentUser); const shareTitle = `تطبيقات المطور ${currentUser} على متجر MAK`; if (navigator.share) { navigator.share({ title: currentUser, text: shareTitle, url: shareUrl }).catch(e => console.log(e)); } else { navigator.clipboard.writeText(shareUrl).then(() => alert("تم نسخ رابط ملفك كمطور!")); } }
+
+        let chatInterval; let lastChatIds = [];
+        function openDevChat() { document.getElementById('devChatOverlay').style.display = 'flex'; fetchChatMessages(); chatInterval = setInterval(fetchChatMessages, 3000); }
+        function closeDevChat() { document.getElementById('devChatOverlay').style.display = 'none'; clearInterval(chatInterval); }
+        function fetchChatMessages() {
+            safeFetch({ action: "getChatMessages" }).then(res => {
+                if (res.success && res.messages.length > 0) {
+                    const chatBox = document.getElementById('chatMessagesBox');
+                    if (lastChatIds.length > 0 && lastChatIds[lastChatIds.length - 1] === res.messages[res.messages.length - 1].id) return;
+                    chatBox.innerHTML = ''; lastChatIds = [];
+                    res.messages.forEach(msg => {
+                        lastChatIds.push(msg.id); const isMine = (msg.sender === currentUser); const msgClass = isMine ? 'msg-mine' : 'msg-other';
+                        const timeStr = new Date(msg.time).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                        chatBox.innerHTML += `<div class="chat-msg ${msgClass}"><div class="msg-sender">${isMine ? 'أنت' : msg.sender}</div><div class="msg-bubble">${msg.text}</div><div class="msg-time">${timeStr}</div></div>`;
+                    });
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                }
+            });
+        }
+        function sendChatMessage() {
+            const input = document.getElementById('chatMsgInput'); const text = input.value.trim(); if (!text || !currentUser) return;
+            const chatBox = document.getElementById('chatMessagesBox');
+            chatBox.innerHTML += `<div class="chat-msg msg-mine" style="opacity:0.7;"><div class="msg-sender">أنت</div><div class="msg-bubble">${text}</div><div class="msg-time">الآن...</div></div>`;
+            chatBox.scrollTop = chatBox.scrollHeight; input.value = '';
+            safeFetch({ action: "sendChatMessage", username: currentUser, message: text }).then(() => { fetchChatMessages(); });
+        }
+
+        let storyTimer; let currentStoryIndex = 0; let currentStoryObj = null;
+        function renderStories() {
+            const container = document.getElementById('storiesBar');
+            if(!allStoriesData || allStoriesData.length === 0) { container.style.display = 'none'; return; }
+            container.style.display = 'flex'; container.innerHTML = '';
+            allStoriesData.forEach((s, i) => { 
+                let viewsHtml = (currentUser === s.developer) ? `<div class="story-views-badge">👁️ ${s.views}</div>` : '';
+                container.innerHTML += `<div class="story-bubble" onclick="viewStory(${i})"><img src="${getSafeImg(s.image)}">${viewsHtml}</div>`; 
+            });
+        }
+        
+        function viewStory(index) {
+            if(index >= allStoriesData.length) return closeStory();
+            currentStoryIndex = index; const story = allStoriesData[index]; currentStoryObj = story;
+            
+            if(currentUser !== story.developer) safeFetch({ action: "viewStory", storyId: story.storyId });
+            
+            document.getElementById('storyViewerOverlay').style.display = 'flex';
+            document.getElementById('storyDevName').innerText = story.developer; document.getElementById('storyDevImg').src = getSafeImg(story.image); document.getElementById('storyImage').src = getSafeImg(story.image); document.getElementById('storyText').innerText = story.text;
+            document.getElementById('storyActionBtn').onclick = (e) => { e.stopPropagation(); closeStory(); openAppDetails(story.appId); };
+            
+            if(currentUser === story.developer) {
+                document.getElementById('storyReactionsBar').style.display = 'none'; document.getElementById('storyOwnerStats').style.display = 'flex';
+                document.getElementById('soViews').innerText = story.views; document.getElementById('soLove').innerText = story.love;
+                document.getElementById('soFire').innerText = story.fire; document.getElementById('soLike').innerText = story.like;
+            } else {
+                document.getElementById('storyOwnerStats').style.display = 'none'; document.getElementById('storyReactionsBar').style.display = 'flex';
+            }
+
+            const bar = document.getElementById('storyProgressBarInner'); bar.style.transition = 'none'; bar.style.width = '0%';
+            setTimeout(() => { bar.style.transition = 'width 5s linear'; bar.style.width = '100%'; }, 50);
+            clearInterval(storyTimer); storyTimer = setTimeout(() => { nextStory(); }, 5000);
+        }
+        function nextStory() { viewStory(currentStoryIndex + 1); }
+        function closeStory() { document.getElementById('storyViewerOverlay').style.display = 'none'; clearInterval(storyTimer); }
+
+        function reactToStory(reactionType) {
+            if(!currentStoryObj) return; alert("تم إرسال التفاعل بنجاح!");
+            safeFetch({ action: "reactStory", storyId: currentStoryObj.storyId, reactionType: reactionType });
+        }
+
+        function openStoryForm() {
+            let devApps = allAppsData.filter(a => a.developer === currentUser);
+            if(devApps.length === 0) return alert("يجب أن تمتلك تطبيقاً واحداً على الأقل لنشر حالة.");
+            let select = document.getElementById('storyAppSelect'); select.innerHTML = '';
+            devApps.forEach(a => { select.innerHTML += `<option value="${a.appId}">${a.appName}</option>`; });
+            toggleForm('story-form'); window.scrollTo({ top: document.getElementById('story-form').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        async function uploadStory() {
+            const text = document.getElementById('storyTextInput').value; const appId = document.getElementById('storyAppSelect').value; const imgFile = document.getElementById('storyImgInput').files[0];
+            const btn = document.getElementById('uploadStoryBtn'); const status = document.getElementById('story-status'); const pContainer = document.getElementById('storyProgressContainer'); const pBar = document.getElementById('storyProgressBar'); const pText = document.getElementById('storyProgressText');
+            if(!text || !imgFile) { status.style.color="#ff453a"; status.innerText = "أكمل الرسالة والصورة"; return; }
+            btn.style.display = 'none'; pContainer.style.display = 'block'; pText.style.display = 'block'; status.innerText = "";
+            try {
+                const imgBase64 = await getBase64WithProgress(imgFile, 'storyProgressBar', 'storyProgressText');
+                pBar.style.width = "80%"; pText.innerText = "جاري نشر الحالة...";
+                const res = await safeFetch({ action: "addStory", developer: currentUser, text: text, appId: appId, imgName: imgFile.name, imgMimeType: imgFile.type, imgBase64: imgBase64 });
+                if(res.success) {
+                    pBar.style.width = "100%"; pBar.style.background = "#34c759";
+                    setTimeout(() => { toggleForm('story-form'); loadStoreApps(); document.getElementById('storyTextInput').value=''; btn.style.display = 'block'; pContainer.style.display = 'none'; pText.style.display = 'none'; }, 2000);
+                } else throw new Error();
+            } catch(e) { status.innerText = "فشل النشر"; btn.style.display = 'block'; pContainer.style.display = 'none'; pText.style.display = 'none'; }
+        }
+
+        function applyFilters() {
+            let filtered = allAppsData; const query = document.getElementById('searchInput').value.toLowerCase();
+            if(query) filtered = filtered.filter(a => a.appName.toLowerCase().includes(query) || a.category.toLowerCase().includes(query));
+            if(activeCategoryFilter !== "All") filtered = filtered.filter(a => a.category === activeCategoryFilter);
+            if(activeDevFilter) filtered = filtered.filter(a => a.developer === activeDevFilter);
+
+            const isDefaultState = (query === "" && activeCategoryFilter === "All" && activeDevFilter === null);
+            document.getElementById('featured-container').style.display = isDefaultState ? 'block' : 'none';
+            document.getElementById('categoryChips').style.display = isDefaultState || activeCategoryFilter !== "All" ? 'flex' : 'none';
+            document.getElementById('storiesBar').style.display = (isDefaultState && allStoriesData.length > 0) ? 'flex' : 'none'; 
+            
+            const storeTitle = document.getElementById('store-title'); const clearBtn = document.getElementById('clearFilterBtn');
+            if(isDefaultState) { storeTitle.style.display = 'none'; } 
+            else {
+                storeTitle.style.display = 'flex'; clearBtn.style.display = 'block';
+                if(activeDevFilter) storeTitle.childNodes[0].nodeValue = "تطبيقات: " + activeDevFilter + " ";
+                else storeTitle.childNodes[0].nodeValue = "نتائج البحث ";
+            }
+            renderGridApps(filtered, isDefaultState);
+        }
+
+        function getDevRank(devName) {
+            if (devCustomRanks && devCustomRanks[devName]) return devCustomRanks[devName]; 
+            let total = allAppsData.filter(a => a.developer === devName).reduce((sum, a) => sum + (parseInt(a.downloads)||0), 0);
+            if (total >= 2000) return "مطور ماسي 💎"; if (total >= 500) return "مطور محترف 🥈"; if (total >= 100) return "مطور نشط 🏅"; return "مطور مبتدئ 🥉";
+        }
+
+        function renderGridApps(filteredApps, renderSlider = false) {
+            const container = document.getElementById('apps-container'); const featured = document.getElementById('featured-container'); 
+            container.innerHTML = ''; 
+            if(filteredApps.length === 0) { container.innerHTML = `<p style='text-align:center; color:var(--text-gray); padding:20px; grid-column: 1 / -1;'>لا توجد تطبيقات متوفرة حالياً.</p>`; if(renderSlider) featured.innerHTML = ''; return; }
+            
+            let sortedApps = [...filteredApps].sort((a,b) => b.downloads - a.downloads);
+            
+            if(renderSlider && sortedApps.length > 0) {
+                let limit = Math.min(3, sortedApps.length); let slideHTML = `<div class="carousel-container" id="autoCarousel">`;
+                for(let i=0; i<limit; i++){ slideHTML += `<div class="carousel-slide" onclick="openAppDetails('${sortedApps[i].appId}')"><img src="${getSafeImg(sortedApps[i].imageLink)}"><div class="carousel-info"><div class="carousel-tag">🔥 الأعلى تحميلاً</div><div class="carousel-title">${sortedApps[i].appName}</div></div></div>`; }
+                slideHTML += `</div>`; featured.innerHTML = slideHTML;
+            }
+            
+            sortedApps.forEach((app, index) => {
+                let ratingStars = app.avgRating > 0 ? '⭐'.repeat(Math.round(app.avgRating)) : 'مقيّم جديد';
+                let isEditorChoice = (app.appName === globalEditorsChoice);
+                let cubeClass = isEditorChoice ? "app-cube editors-choice-cube" : "app-cube";
+                let crownHtml = isEditorChoice ? `<div class="crown-badge">👑</div>` : "";
+                container.innerHTML += `<div class="${cubeClass}" onclick="openAppDetails('${app.appId}')">${crownHtml}<img src="${getSafeImg(app.imageLink)}"><h3>${app.appName}</h3><p style="color:#ffd700; font-size:10px; margin-bottom:3px;">${ratingStars}</p><p>${app.category}</p></div>`;
+                
+                // إضافة مساحة الإعلان لتقبل أي كود HTML/JS وتشغيله
+                if ((index + 1) % 6 === 0 && globalAdCode.trim() !== "") {
+                    container.innerHTML += `<div class="ad-space">${globalAdCode.trim()}</div>`;
+                }
+            });
+
+            // ضمان تشغيل أكواد الجافاسكريبت داخل الإعلانات
+            if(globalAdCode.trim() !== "") {
+                setTimeout(() => {
+                    document.querySelectorAll('.ad-space script').forEach(oldScript => {
+                        if(oldScript.getAttribute('data-executed')) return;
+                        const newScript = document.createElement('script');
+                        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+                        if(oldScript.innerHTML) newScript.appendChild(document.createTextNode(oldScript.innerHTML));
+                        oldScript.parentNode.replaceChild(newScript, oldScript);
+                        newScript.setAttribute('data-executed', 'true');
+                    });
+                }, 500);
+            }
+        }
+
+        // 🚀 معالجة التحميل وإظهار رسالة واضحة في حال الخطأ
+        function loadStoreApps() {
+            document.getElementById('loading-store').style.display = 'flex'; document.getElementById('apps-container').innerHTML = ''; document.getElementById('featured-container').innerHTML = '';
+            
+            // إضافة timeout لإخفاء التحميل إن طال الأمر بسبب مشكلة الشبكة المحلية
+            const fetchTimeout = setTimeout(() => {
+               document.getElementById('loading-text').innerHTML = `
+                    <span style="color:#ff453a; font-weight:bold;">تأخر الاستجابة!</span><br>
+                    <span style="font-size:12px; color:gray;">إذا كنت تفتح الملف من الهاتف، يرجى رفعه على استضافة مجانية.</span>
+                `;
+            }, 8000);
+
+            fetch(WEB_APP_URL + "?t=" + new Date().getTime(), { redirect: 'follow', cache: 'no-store' })
+            .then(r => r.json()).then(data => { 
+                clearTimeout(fetchTimeout);
+                document.getElementById('loading-store').style.display = 'none'; 
+                applyBackground(data.bgUrl); 
+                allAppsData = data.apps || []; 
+                allStoriesData = data.stories || [];
+                globalEditorsChoice = data.editorsChoice || ""; 
+                devCustomRanks = data.customRanks || {}; 
+                globalAdCode = data.adCode || ""; 
+                
+                document.title = data.storeName || "M A K | App Store";
+                const homeTitle = document.getElementById('homeTitle');
+                if (data.storeLogo) {
+                    homeTitle.innerHTML = `<img src="${getSafeImg(data.storeLogo)}" style="height:38px; width:38px; border-radius:10px; object-fit:cover; margin-left:10px;"> ${data.storeName || "متجر M A K"}`;
+                } else {
+                    homeTitle.innerText = data.storeName || "متجر M A K";
+                }
+                if(document.getElementById('adminStoreName')) document.getElementById('adminStoreName').value = data.storeName || "";
+
+                const bannerBox = document.getElementById('globalAnnouncement');
+                if (data.banner && data.banner !== "متجر M A K\nأقوى التطبيقات الحصرية" && data.banner.trim() !== "متجر M A K") { bannerBox.innerText = data.banner; bannerBox.style.display = 'flex'; } else { bannerBox.style.display = 'none'; }
+                renderStories(); applyFilters(); 
+                const urlParams = new URLSearchParams(window.location.search);
+                const appToOpen = urlParams.get('app'); const devToOpen = urlParams.get('dev');
+                if(appToOpen) setTimeout(() => openAppDetails(appToOpen), 600); 
+                else if(devToOpen) setTimeout(() => filterByDeveloper(devToOpen), 600); 
+            })
+            .catch((err) => { 
+                clearTimeout(fetchTimeout);
+                console.error("Fetch Error:", err);
+                document.getElementById('loading-text').innerHTML = `
+                    <span style="color:#ff453a; font-weight:bold;">خطأ في الاتصال بالسيرفر!</span><br>
+                    <span style="font-size:12px; color:gray;">يرجى التأكد من فتح الرابط عبر المتصفح وليس من ملفات الهاتف (لتجنب حظر CORS).</span>
+                `; 
+            });
+        }
+
+        function loadDevApps() { 
+            document.getElementById('loading-dev').style.display = 'flex'; document.getElementById('dev-apps-container').innerHTML = ''; 
+            
+            fetch(`${WEB_APP_URL}?developer=${encodeURIComponent(currentUser)}&t=${new Date().getTime()}`, { redirect: 'follow', cache: 'no-store' })
+            .then(r => r.json()).then(data => { 
+                document.getElementById('loading-dev').style.display = 'none'; 
+                if(!data.apps || data.apps.length === 0) { document.getElementById('dev-apps-container').innerHTML = `<p style='color:var(--text-gray); text-align:center; padding:20px;'>لا يوجد تطبيقات.</p>`; return; } 
+                document.getElementById('devTotalApps').innerText = data.apps.length; let totalDls = data.apps.reduce((sum, app) => sum + (parseInt(app.downloads) || 0), 0); document.getElementById('devTotalDowns').innerText = totalDls;
+                
+                data.apps.forEach(app => {
+                    let statusText = app.status === "Published" ? "متاح" : (app.status === "Pending" ? "قيد المراجعة" : "مرفوض");
+                    let healthScore = Math.min(100, (parseInt(app.downloads) * 2) + (parseFloat(app.avgRating) * 10));
+                    let healthColor = healthScore > 70 ? '#34c759' : (healthScore > 40 ? '#ff9f0a' : '#ff453a');
+
+                    document.getElementById('dev-apps-container').innerHTML += `
+                    <div class="dev-app-card">
+                        <div class="dev-app-header">
+                            <img src="${getSafeImg(app.imageLink)}" class="dev-app-icon">
+                            <div>
+                                <div class="dev-app-title">${app.appName}</div>
+                                <span class="dev-app-status status-${app.status}">${statusText} - V${app.version}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="health-bar-container"><div class="health-bar-fill" style="width:${healthScore}%; background:${healthColor};"></div></div>
+
+                        <div class="dev-app-stats-row">
+                            <div class="stat-item"><div class="stat-value">${app.downloads}</div><div class="stat-label">تنزيل ⬇️</div></div>
+                            <div class="stat-item"><div class="stat-value">${app.avgRating > 0 ? app.avgRating : '-'}</div><div class="stat-label">تقييم ⭐</div></div>
+                            <div class="stat-item"><div class="stat-value">${app.reviewsCount}</div><div class="stat-label">تعليق 💬</div></div>
+                        </div>
+                        <div class="dev-actions-row">
+                            <button class="ios-get-btn" style="flex:1;" onclick="openEdit('${app.appId}')">تعديل ✏️</button>
+                            <button class="ios-get-btn btn-red" style="flex:1;" onclick="deleteApp('${app.appId}')">حذف 🗑️</button>
+                        </div>
+                    </div>`;
+                }); 
+            }); 
+        }
+
+        async function uploadApp() { 
+            const appFile = document.getElementById('appFile').files[0]; 
+            const imgFile = document.getElementById('appImg').files[0]; 
+            const name = document.getElementById('appName').value.trim(); 
+            const desc = document.getElementById('appDesc').value.trim(); 
+            const cat = document.getElementById('appCat').value; 
+            const ver = document.getElementById('appVer').value.trim(); 
+            const trailer = document.getElementById('appTrailer').value.trim();
+            
+            const btn = document.getElementById('uploadBtn'); 
+            const status = document.getElementById('up-status'); 
+            const pContainer = document.getElementById('uploadProgressContainer'); 
+            const pBar = document.getElementById('uploadProgressBar'); 
+            const pText = document.getElementById('uploadProgressText');
+            
+            if(!appFile || !imgFile || !name || !desc || !ver) { status.style.color="#ff453a"; status.innerText = "يرجى إكمال البيانات الأساسية"; return; } 
+            if (appFile.size > 40 * 1024 * 1024) { status.style.color="#ff453a"; status.innerText = "حجم التطبيق كبير جداً! (الحد الأقصى 40 ميجابايت)"; return; }
+
+            btn.style.display = 'none'; pContainer.style.display = 'block'; pText.style.display = 'block'; status.innerText = "";
+            
+            try { 
+                pText.innerText = "جاري معالجة أيقونة التطبيق...";
+                const imgBase64 = await getBase64WithProgress(imgFile, 'uploadProgressBar', 'uploadProgressText');
+
+                pText.innerText = "جاري رفع ملف التطبيق (الرجاء عدم إغلاق الصفحة)...";
+                const apkBase64 = await getBase64WithProgress(appFile, 'uploadProgressBar', 'uploadProgressText');
+                
+                pBar.style.width = "90%"; 
+                pText.innerText = "جاري حفظ البيانات في المتجر...";
+                
+                const payload = { action: "saveAppRecord", developer: currentUser, appName: name, appDesc: desc, category: cat, version: ver, imgName: imgFile.name, imgMimeType: imgFile.type, imgBase64: imgBase64, apkName: appFile.name, apkMimeType: appFile.type, apkBase64: apkBase64, trailerUrl: trailer }; 
+                
+                const saveRes = await safeFetch(payload);
+                if(saveRes.success) { 
+                    pBar.style.width = "100%"; pText.innerText = "تم الرفع بنجاح! 100%"; pBar.style.background = "#34c759"; pText.style.color = "#34c759";
+                    setTimeout(() => { toggleForm('upload-form'); loadDevApps(); document.getElementById('appName').value=''; document.getElementById('appDesc').value=''; document.getElementById('appTrailer').value=''; document.querySelectorAll('.file-name-display').forEach(e=>e.innerText=''); btn.style.display = 'block'; pContainer.style.display = 'none'; pText.style.display = 'none'; pBar.style.width = "0%"; pBar.style.background = "var(--apple-blue)"; pText.style.color = "var(--apple-blue)"; }, 2500); 
+                } else throw new Error(saveRes.error || "فشل في حفظ البيانات النهائية.");
+            } catch (err) { status.style.color = "#ff453a"; status.innerText = "خطأ في الرفع: يرجى التأكد من استقرار الإنترنت."; btn.style.display = 'block'; pContainer.style.display = 'none'; pText.style.display = 'none'; } 
+        }
+
+        function openEdit(appId) { 
+            const app = allAppsData.find(a => a.appId === appId);
+            if(!app) return;
+            document.getElementById('editId').value = app.appId; 
+            document.getElementById('editName').value = app.appName; 
+            document.getElementById('editDesc').value = app.appDesc; 
+            document.getElementById('editVer').value = app.version; 
+            document.getElementById('editTrailer').value = app.trailerUrl || "";
+            document.getElementById('editImg').value = ""; 
+            document.getElementById('editFile').value = ""; 
+            document.querySelectorAll('#edit-form .file-name-display').forEach(el => el.innerText=""); 
+            document.getElementById('edit-form').style.display = 'block'; 
+            window.scrollTo({ top: document.getElementById('edit-form').offsetTop - 20, behavior: 'smooth' }); 
+        }
+
+        async function submitEdit() { 
+            const id = document.getElementById('editId').value; const name = document.getElementById('editName').value; const desc = document.getElementById('editDesc').value; const ver = document.getElementById('editVer').value; const trailer = document.getElementById('editTrailer').value.trim(); const appFile = document.getElementById('editFile').files[0]; const imgFile = document.getElementById('editImg').files[0]; const status = document.getElementById('edit-status'); const btn = document.getElementById('editBtn'); const pContainer = document.getElementById('editProgressContainer'); const pBar = document.getElementById('editProgressBar'); const pText = document.getElementById('editProgressText');
+            if(!name || !desc || !ver) { status.style.color="#ff453a"; status.innerText = "أكمل البيانات الأساسية"; return; } 
+            if (appFile && appFile.size > 40 * 1024 * 1024) { status.style.color="#ff453a"; status.innerText = "حجم التطبيق كبير جداً! (الحد الأقصى 40 ميجابايت)"; return; }
+
+            btn.style.display = 'none'; pContainer.style.display = 'block'; pText.style.display = 'block'; status.innerText = "";
+            try { 
+                const payload = { action: "saveEditRecord", appId: id, developer: currentUser, appName: name, appDesc: desc, version: ver, trailerUrl: trailer }; 
+                if(appFile) { payload.apkBase64 = await getBase64WithProgress(appFile, 'editProgressBar', 'editProgressText'); payload.apkName = appFile.name; payload.apkMimeType = appFile.type; }
+                if(imgFile) { payload.imgBase64 = await getBase64WithProgress(imgFile, 'editProgressBar', 'editProgressText'); payload.imgName = imgFile.name; payload.imgMimeType = imgFile.type; } 
+                pBar.style.width = "80%"; pText.innerText = "جاري التحديث...";
+                const res = await safeFetch(payload);
+                if(res.success) { 
+                    pBar.style.width = "100%"; pText.innerText = "تم التحديث بنجاح!"; pBar.style.background = "#34c759"; pText.style.color = "#34c759";
+                    setTimeout(() => { document.getElementById('edit-form').style.display = 'none'; loadDevApps(); btn.style.display = 'block'; pContainer.style.display = 'none'; pText.style.display = 'none'; pBar.style.width="0%"; pBar.style.background="var(--apple-blue)"; pText.style.color="var(--apple-blue)"; }, 2000); 
+                } else throw new Error(res.error || "فشل التحديث.");
+            } catch (err) { status.style.color = "#ff453a"; status.innerText = "خطأ في الاتصال، تأكد من جودة الإنترنت."; btn.style.display = 'block'; pContainer.style.display = 'none'; pText.style.display = 'none'; } 
+        }
+        
+        function deleteApp(appId) { showCustomConfirm("تأكيد الحذف؟", () => { document.getElementById('loading-dev').style.display = 'flex'; safeFetch({ action: "deleteApp", appId: appId, developer: currentUser }).then(res => { if(res.success) loadDevApps(); }); }); }
+
+        function openAppDetails(appId) {
+            const app = allAppsData.find(a => a.appId === appId); 
+            if(!app) return;
+            
+            currentViewedAppId = appId; currentViewedAppName = app.appName;
+            document.getElementById('modalIcon').src = getSafeImg(app.imageLink); 
+            document.getElementById('modalName').innerText = app.appName; 
+            
+            const verifiedIconHtml = app.isVerified ? VERIFIED_SVG : '';
+            const devRank = getDevRank(app.developer); 
+            
+            document.getElementById('modalMeta').innerHTML = `<span style="color:var(--text-gray);">${app.category} • V${app.version}</span><br><span style="color:var(--apple-blue); cursor:pointer; font-weight:800; display:inline-block; margin-top:5px; font-size:13px;" onclick="filterByDeveloper('${app.developer}')">👨‍💻 ${app.developer} (${devRank}) ${verifiedIconHtml}</span>`; 
+            document.getElementById('modalDesc').innerText = app.appDesc;
+            
+            const mediaContainer = document.getElementById('modalMediaContainer');
+            mediaContainer.innerHTML = '';
+            if (app.trailerUrl && app.trailerUrl.trim() !== "") {
+                let embedUrl = app.trailerUrl.trim();
+                if(embedUrl.includes('youtube.com/watch?v=')) embedUrl = embedUrl.replace('watch?v=', 'embed/');
+                else if(embedUrl.includes('youtu.be/')) embedUrl = embedUrl.replace('youtu.be/', 'youtube.com/embed/');
+                mediaContainer.innerHTML += `<div class="video-container"><iframe src="${embedUrl}" allowfullscreen></iframe></div>`;
+            }
+
+            const guestInput = document.getElementById('guestNameInput');
+            if (currentUser || guestName) { guestInput.style.display = 'none'; } else { guestInput.style.display = 'block'; guestInput.value = ''; }
+
+            document.getElementById('ratingBars').innerHTML = '';
+            document.getElementById('avgRatingNumber').innerText = '0.0';
+            document.getElementById('avgRatingStars').innerText = '☆☆☆☆☆';
+            document.getElementById('totalReviewsCount').innerText = '0 تقييم';
+            document.getElementById('commentsContainer').innerHTML = `<div style="text-align:center; color:var(--text-gray);">جاري جلب التعليقات...</div>`;
+            
+            loadComments(appId);
+            
+            const btn = document.getElementById('modalDownload'); 
+            
+            btn.onclick = () => {
+                if(btn.disabled) return;
+                let timeLeft = 20; 
+                btn.disabled = true; 
+                btn.style.background = "#ff9f0a";
+                btn.innerText = `يتم التجهيز... ${timeLeft}ث`;
+                
+                const driveId = getDriveFileId(app.downloadLink);
+                if (driveId) {
+                    const directDriveUrl = `https://www.googleapis.com/drive/v3/files/${driveId}?alt=media&key=${GOOGLE_API_KEY}`;
+                    window.open(directDriveUrl, '_blank');
+                } else { 
+                    window.open(app.downloadLink, '_blank'); 
+                }
+                
+                safeFetch({ action: 'trackDownload', appId: app.appId });
+
+                const countdown = setInterval(() => {
+                    timeLeft--;
+                    if (timeLeft > 0) { 
+                        btn.innerText = `يتم التجهيز... ${timeLeft}ث`; 
+                    } else {
+                        clearInterval(countdown); 
+                        btn.innerText = "تم التنزيل بنجاح";
+                        setTimeout(() => { 
+                            btn.innerText = "تنزيل التطبيق"; 
+                            btn.style.background = "var(--apple-blue)"; 
+                            btn.disabled = false; 
+                        }, 2000);
+                    }
+                }, 1000);
+            };
+            document.getElementById('appModal').style.display = 'flex';
+        }
+
+        window.onload = () => { applyTheme(currentTheme); applyLanguage(currentLanguage); loadStoreApps(); };
+    </script>
+</body>
+</html>
